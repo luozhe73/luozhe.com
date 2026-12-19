@@ -1,0 +1,200 @@
+# 部署到 VPS
+
+本文介绍如何用 Nginx 在 VPS 上托管本站的静态文件，并通过服务器 IP 地址访问，不需要域名。站点全部是静态文件，服务器上不需要安装 Node.js，也不需要运行任何应用进程。
+
+这与正式发布的流程相互独立：正式站由 [publish.yml](../.github/workflows/publish.yml) 在推送 `dev` 分支后自动发布到 Vercel。下面的 Nginx 配置照搬了 [vercel.json](../vercel.json) 中的缓存规则、干净 URL 和 `/vitrine` 代理。
+
+## 通过 IP 访问的限制
+
+- **只能使用 HTTP。** 公共 TLS 证书需要域名才能签发，因此站点只能通过 `http://<server-ip>` 访问，浏览器会将连接标记为不安全。
+- **这份部署是一个镜像。** 规范链接、Open Graph 标签、`sitemap.xml` 和 `robots.txt` 仍然指向 `https://felixpy.com`，搜索引擎会继续把该地址视为原站点。请保持这些内容不变。
+- **没有 `www` 跳转。** `vercel.json` 中的这条规则只有在域名指向服务器之后才适用。
+
+## 1. 构建站点
+
+在仓库根目录下执行，需要 Node.js 24 或更高版本。
+
+```sh
+npm ci
+npm run build
+```
+
+构建产物输出到 `dist/`（约 90 MB，共 350 个左右的文件）。所有媒体文件和字体文件都会重命名为带十位内容哈希的文件名，`dist/media-manifest.json` 记录了原始路径到哈希文件名的映射。
+
+## 2. 配置 SSH 密钥登录
+
+在本机生成一把不设密码的密钥，这样上传时不会提示输入密码：
+
+```sh
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_vps -N ""
+cat ~/.ssh/id_ed25519_vps.pub
+```
+
+通过服务商控制台或 root 密码登录一次服务器，把上面输出的公钥追加进去：
+
+```sh
+umask 077
+mkdir -p ~/.ssh
+echo '<id_ed25519_vps.pub 的内容>' >> ~/.ssh/authorized_keys
+```
+
+在本机确认可以使用密钥登录，然后用 `passwd` 更换 root 密码：
+
+```sh
+ssh -i ~/.ssh/id_ed25519_vps root@<server-ip>
+```
+
+## 3. 准备服务器
+
+确认操作系统：
+
+```sh
+cat /etc/os-release
+```
+
+Debian 或 Ubuntu：
+
+```sh
+apt update
+apt install -y nginx
+```
+
+AlmaLinux、Rocky Linux 或其他 RHEL 系发行版：
+
+```sh
+dnf install -y nginx
+systemctl enable --now nginx
+```
+
+创建版本目录：
+
+```sh
+mkdir -p /var/www/felix-studio/releases
+```
+
+## 4. 配置 Nginx
+
+将下面的内容保存为 `/etc/nginx/conf.d/felix-studio.conf`，上述各个发行版的 Nginx 都会在 `http` 块中加载这个目录下的配置。在 Debian 和 Ubuntu 上，还需要删除自带的默认站点，因为它已经占用了 80 端口的默认服务器：
+
+```sh
+rm /etc/nginx/sites-enabled/default
+```
+
+```nginx
+map $uri $felix_cache_control {
+    default                                             "public, no-cache";
+    ~^/assets/                                          "public, max-age=31536000, immutable";
+    "~^/(media|fonts)/.+\.[a-f0-9]{10}\.[a-z0-9.]+$"   "public, max-age=31536000, immutable";
+}
+
+server {
+    listen 80 default_server;
+    server_name _;
+
+    root /var/www/felix-studio/current;
+    index index.html;
+
+    add_header Cache-Control $felix_cache_control;
+
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    rewrite ^/(.+)/$ /$1 permanent;
+
+    location / {
+        try_files $uri $uri.html $uri/ =404;
+    }
+
+    location /vitrine {
+        proxy_pass https://vitrine.felixpy.com/vitrine/;
+        proxy_ssl_server_name on;
+    }
+}
+```
+
+- **缓存规则。** `/assets/` 下的文件以及 `/media/` 和 `/fonts/` 下带哈希的文件缓存一年。其余文件（包括 HTML 页面、`media-manifest.json` 和 `media/credits.txt`）每次请求都会重新校验，因此访客在下一次访问时就能拿到新版本。
+- **预压缩文件。** 不要把 `application/gzip` 或 `application/octet-stream` 加入 `gzip_types`。`.gz` 和 `.bpk` 文件由应用自行解压，必须原样到达浏览器。
+- **干净 URL。** `/about` 提供 `about.html` 的内容，带尾斜杠的地址会跳转到不带斜杠的地址。
+- **MIME 类型。** Nginx 默认的 MIME 表已经覆盖 `.wasm`、`.woff2`、`.webp` 和 `.m4a`。`.gz`、`.bpk`、`.ktx2` 和 `.hdr` 等二进制格式以原始字节下载，使用 `application/octet-stream` 即可。
+
+应用配置：
+
+```sh
+nginx -t
+systemctl reload nginx
+```
+
+如果之后仍然无法访问站点，请在服务器防火墙（例如 `ufw allow 'Nginx HTTP'`）和服务商的网络设置中放行 80 端口。
+
+## 5. 上传站点
+
+在本机的仓库根目录下，把构建产物上传到服务器上的一个新版本目录：
+
+```sh
+tar -C dist -czf studio-site.tgz .
+scp -i ~/.ssh/id_ed25519_vps studio-site.tgz root@<server-ip>:/tmp/
+rm studio-site.tgz
+```
+
+在服务器上，把压缩包解压到新版本目录，并把 `current` 链接指向它。Nginx 在每次请求时都会重新解析这个链接，因此不需要重新加载，访客也不会看到只上传了一半的版本。
+
+```sh
+release=/var/www/felix-studio/releases/$(date -u +%Y%m%dT%H%M%SZ)
+mkdir "$release"
+tar -xzf /tmp/studio-site.tgz -C "$release"
+chmod -R a+rX "$release"
+ln -sfn "$release" /var/www/felix-studio/current
+rm /tmp/studio-site.tgz
+```
+
+确认不再需要回退到某个旧版本后，可以删除对应的旧版本目录。
+
+## 6. 验证
+
+在本机确认各类文件返回的 `Cache-Control` 响应头符合预期：
+
+```sh
+curl -sI http://<server-ip>/ | grep -i -E "^HTTP|cache-control"
+curl -sI http://<server-ip>/about | grep -i -E "^HTTP|cache-control"
+curl -sI http://<server-ip>/media-manifest.json | grep -i -E "^HTTP|cache-control"
+```
+
+然后检查清单中的一个带哈希的文件：
+
+```sh
+asset=$(curl -s http://<server-ip>/media-manifest.json | grep -o '"/media/[^"]*\.[a-f0-9]\{10\}\.[a-z0-9.]*"' | head -n 1 | tr -d '"')
+curl -sI "http://<server-ip>$asset" | grep -i -E "^HTTP|cache-control|content-type"
+```
+
+在浏览器中打开 `http://<server-ip>` 并确认：
+
+- 3D 房间可以加载，加载界面能够正常结束。
+- `http://<server-ip>/about` 可以显示关于页。
+- 窗边遥控器可以切换城市、天气和时段，包括来自 Open-Meteo 的实时天气。
+- `/vitrine` 可以打开 Vitrine 页面。
+
+## 7. 发布更新
+
+在仓库根目录下执行部署脚本，它会构建站点、把 `dist/` 上传到一个新的版本目录，并把服务器切换到该版本：
+
+```sh
+npm run deploy:vps
+```
+
+脚本从 `.env.vps.local` 读取服务器信息，该文件已被 git 忽略：
+
+```sh
+DEPLOY_HOST=<server-ip>
+DEPLOY_USER=root
+DEPLOY_SSH_KEY=~/.ssh/id_ed25519_vps
+```
+
+`DEPLOY_USER` 和 `DEPLOY_SSH_KEY` 是可选项。如果使用的是 SSH 默认会读取的密钥，可以不设置 `DEPLOY_SSH_KEY`。如果希望手动部署，请重复第 1 步和第 5 步。
+
+浏览器不会缓存 `index.html`，因此访客在下一次访问时就能拿到新版本。
+
+## 之后：绑定域名
+
+域名指向服务器之后，需要把它添加为 `server_name`，把 HTTP 跳转到 HTTPS，并用 Certbot 申请免费证书。在此之前请保留 `default_server`，这样直接通过 IP 地址发起的请求也能得到响应。
