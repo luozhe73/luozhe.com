@@ -149,7 +149,7 @@ ln -sfn "$release" /var/www/luozhe-studio/current
 rm /tmp/studio-site.tgz
 ```
 
-确认不再需要回退到某个旧版本后，可以删除对应的旧版本目录。
+如果新版本有问题，可以把 `current` 链接重新指向上一个版本目录来回退。更早的版本目录可以删除。
 
 ## 6. 验证
 
@@ -177,7 +177,7 @@ curl -sI "http://<server-ip>$asset" | grep -i -E "^HTTP|cache-control|content-ty
 
 ## 7. 发布更新
 
-有两种方式，任选其一。它们都会在服务器上创建一个新的版本目录，并把 `current` 链接指向它。两种方式都从 `.env.vps.local` 读取服务器信息，该文件已被 git 忽略：
+有两种方式，任选其一。它们都会在服务器上创建一个新的版本目录，并把 `current` 链接指向它。发布完成后会自动删除更早的版本目录，只保留当前版本和上一个版本，因此最多只占用两个版本的空间。两种方式都从 `.env.vps.local` 读取服务器信息，该文件已被 git 忽略：
 
 ```sh
 DEPLOY_HOST=<server-ip>

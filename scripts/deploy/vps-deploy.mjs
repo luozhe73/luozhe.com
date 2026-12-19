@@ -24,19 +24,30 @@ function run(command, args, options = {}) {
   }
 }
 
-function uploadDist() {
-  const remoteArchive = '/tmp/luozhe-studio-site.tgz';
-  const remoteScript = [
-    'set -e',
+function releaseScript(fillRelease) {
+  return [
     `mkdir -p ${serverRoot}/releases`,
     `release=${serverRoot}/releases/$(date -u +%Y%m%dT%H%M%SZ)`,
     'mkdir "$release"',
-    `tar -xzf ${remoteArchive} -C "$release"`,
+    ...fillRelease,
     'chmod -R a+rX "$release"',
-    `rm ${remoteArchive}`,
     `ln -sfn "$release" ${serverRoot}/current`,
     'echo "Live release: $release"',
-  ].join('; ');
+    '# Keep the live release and the one before it for rollbacks.',
+    `cd ${serverRoot}/releases`,
+    'current=$(basename "$(readlink ../current)")',
+    'for old in $(ls -1 | sort | head -n -2); do',
+    '  [ "$old" = "$current" ] || rm -rf -- "$old"',
+    'done',
+  ].join('\n');
+}
+
+function uploadDist() {
+  const remoteArchive = '/tmp/luozhe-studio-site.tgz';
+  const remoteScript = [
+    'set -eu',
+    releaseScript([`tar -xzf ${remoteArchive} -C "$release"`, `rm ${remoteArchive}`]),
+  ].join('\n');
 
   if (process.platform === 'win32') run('npm run build', [], { shell: true });
   else run('npm', ['run', 'build']);
@@ -78,13 +89,7 @@ function buildOnServer() {
     '  sha256sum package-lock.json > .package-lock.sha256',
     'fi',
     'npm run build',
-    `mkdir -p ${serverRoot}/releases`,
-    `release=${serverRoot}/releases/$(date -u +%Y%m%dT%H%M%SZ)`,
-    'mkdir "$release"',
-    'cp -a dist/. "$release/"',
-    'chmod -R a+rX "$release"',
-    `ln -sfn "$release" ${serverRoot}/current`,
-    'echo "Live release: $release"',
+    releaseScript(['cp -a dist/. "$release/"']),
   ].join('\n');
   run(
     'ssh',
