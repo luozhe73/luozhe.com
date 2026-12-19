@@ -1147,8 +1147,8 @@ test('physical monitor keeps its aspect ratio and owns input while in use @webgl
   await page.getByRole('button', { name: 'Maximize About' }).click();
   await expect(panel).toHaveClass(/is-maximized/);
   await page.getByRole('button', { name: 'System menu' }).click();
-  await page.getByRole('menuitem', { name: 'About Felix OS' }).click();
-  const osAbout = screen.getByRole('dialog', { name: 'Felix OS' });
+  await page.getByRole('menuitem', { name: 'About Luozhe OS' }).click();
+  const osAbout = screen.getByRole('dialog', { name: 'Luozhe OS' });
   await expect(osAbout).toBeVisible();
   await page.getByRole('button', { name: 'System menu' }).click();
   await expect(page.getByRole('menuitem', { name: 'System Settings…' })).toBeVisible();
@@ -1788,7 +1788,7 @@ test('the loader advances before the room arrives and completes after it is read
       );
     await expect(meter).toBeAttached();
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hans');
-    await expect(page.getByRole('region', { name: 'FELIX.PY' })).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('region', { name: 'LUOZHE' })).toHaveAttribute('lang', 'en');
     await expect(page.getByText('Taste Is All You Need', { exact: true })).toBeVisible();
     await waitForProgress(0.25, 1250);
     const indicator = await meter.evaluate((node: HTMLProgressElement) => {
@@ -1988,8 +1988,8 @@ test('the music collection shares playback state and the computer keeps portrait
   await expect(quality).toHaveAccessibleName('Render quality High');
   const systemMenu = page.getByRole('button', { name: 'System menu' });
   await systemMenu.click();
-  await page.getByRole('menuitem', { name: 'About Felix OS' }).click();
-  const osAbout = page.getByRole('dialog', { name: 'Felix OS' });
+  await page.getByRole('menuitem', { name: 'About Luozhe OS' }).click();
+  const osAbout = page.getByRole('dialog', { name: 'Luozhe OS' });
   await expect(osAbout).toHaveAccessibleDescription('26.11');
   await expect(osAbout.getByRole('button', { name: 'Close', exact: true })).toBeFocused();
   await expect(page.locator('.os-window-about')).toHaveCount(0);
@@ -1999,12 +1999,12 @@ test('the music collection shares playback state and the computer keeps portrait
   await expect(systemMenu).toBeFocused();
   await expect(quality).toBeVisible();
   await systemMenu.click();
-  await page.getByRole('menuitem', { name: 'About Felix OS' }).click();
+  await page.getByRole('menuitem', { name: 'About Luozhe OS' }).click();
   await page.getByRole('button', { name: 'About', exact: true }).click();
   await expect(osAbout).toHaveCount(0);
   await expect(page.locator('.os-window-about')).toBeVisible();
   await systemMenu.click();
-  await page.getByRole('menuitem', { name: 'About Felix OS' }).click();
+  await page.getByRole('menuitem', { name: 'About Luozhe OS' }).click();
   await systemMenu.click();
   await page.getByRole('menuitem', { name: 'System Settings…' }).click();
   await expect(osAbout).toHaveCount(0);

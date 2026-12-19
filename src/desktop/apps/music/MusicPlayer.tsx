@@ -186,7 +186,7 @@ export function MusicPlayer({
           </Toggle>
           <Toggle value="playlist">{t('Playlist', '播放列表')}</Toggle>
         </ToggleGroup>
-        <span className="spectral-music-signature">FELIX.PY</span>
+        <span className="spectral-music-signature">LUOZHE</span>
       </header>
       {!playlistOpen ? (
         <>

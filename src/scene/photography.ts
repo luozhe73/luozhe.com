@@ -188,7 +188,7 @@ export function landmarkPrint(
       .forEach((line, row) => ctx.fillText(line, row * 4, 105 + row * 65, 496));
     ctx.restore();
     ctx.font = '500 36px Caveat, cursive';
-    ctx.fillText('— Felix', 390, 507);
+    ctx.fillText('— Luo Zhe', 328, 507);
   }
   const note = canvasTexture(576, 768, (ctx) => writeNote(ctx, 'en'));
   paperSection(

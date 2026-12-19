@@ -173,7 +173,7 @@ export default function App({ prepareFonts }: { prepareFonts: () => Promise<unkn
 
   useEffect(() => {
     document.documentElement.lang = environment.locale === 'zh' ? 'zh-Hans' : 'en';
-    document.title = environment.locale === 'zh' ? 'Felix Yang · 工作室' : 'Felix Yang — Studio';
+    document.title = environment.locale === 'zh' ? 'Luo Zhe · 工作室' : 'Luo Zhe — Studio';
     setHint('');
     hoverCue.current?.update('');
   }, [environment.locale]);
@@ -288,7 +288,7 @@ export default function App({ prepareFonts }: { prepareFonts: () => Promise<unkn
     <RendererBoundary fallback={fallback}>
       <main
         className="studio"
-        aria-label={t('Felix Yang’s studio', 'Felix Yang 的工作室')}
+        aria-label={t('Luo Zhe’s studio', 'Luo Zhe 的工作室')}
         aria-describedby="studio-room-help"
         data-mode={mode}
         data-platform={platform.formFactor}
@@ -346,7 +346,7 @@ export default function App({ prepareFonts }: { prepareFonts: () => Promise<unkn
           {t('Open computer', '打开电脑')}
         </Button>
         <nav className="sr-only" aria-label={t('Site links', '站点链接')}>
-          <a href="/about">{t('About Felix Yang', '关于 Felix Yang')}</a>
+          <a href="/about">{t('About Luo Zhe', '关于 Luo Zhe')}</a>
         </nav>
         <StudioHud
           ready={ready}
@@ -367,7 +367,7 @@ export default function App({ prepareFonts }: { prepareFonts: () => Promise<unkn
             href={inspectionLink.url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={t('Felix on X', 'Felix 的 X 主页')}
+            aria-label={t('Luo Zhe on X', 'Luo Zhe 的 X 主页')}
           />
         )}
         {isDesktopSurface && (

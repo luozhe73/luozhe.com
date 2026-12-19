@@ -32,10 +32,10 @@ export type AboutIndexLink = {
 
 export const aboutPage = {
   path: '/about',
-  title: 'Felix Yang | Full-Stack Engineer Building with AI',
+  title: 'Luo Zhe | Full-Stack Engineer Building with AI',
   description:
-    'Felix Yang is a senior software engineer with over a decade of experience in the tech industry, exploring how AI fits into building apps, making videos, and designing games.',
-  heading: 'Felix Yang',
+    'Luo Zhe is a senior software engineer with over a decade of experience in the tech industry, exploring how AI fits into building apps, making videos, and designing games.',
+  heading: 'Luo Zhe',
   subtitle: 'Full-stack engineer building with AI',
   bio: 'I’m a senior software engineer with over a decade of experience in the tech industry. In my own projects, I explore how AI fits into building apps, making videos, and designing games.',
   careerLabel: 'Career timeline',
@@ -112,14 +112,14 @@ export const aboutPage = {
     },
     {
       num: '06',
-      title: 'Felix Studio',
+      title: 'Luozhe Studio',
       note: 'Open-source 3D studio in React & Three.js',
       domain: 'github.com/felixpy/felixpy.com',
       href: publicProfiles.github,
     },
   ] satisfies readonly AboutIndexLink[],
   studioPrefix: 'Step inside',
-  studioName: 'Felix Studio',
+  studioName: 'Luozhe Studio',
   studioDescription:
     'An interactive 3D studio built with React and Three.js — look around, change the skyline and weather, listen to music, and play Orbital Patrol.',
   explore: 'Explore studio',
@@ -130,7 +130,7 @@ export const aboutPage = {
     { label: 'Instagram', href: publicProfiles.instagram },
     { label: 'Facebook', href: publicProfiles.facebook },
   ],
-  imageAlt: 'The interactive 3D workspace in Felix Studio',
+  imageAlt: 'The interactive 3D workspace in Luozhe Studio',
 } as const;
 
 export function formatWorkYears(years: number) {

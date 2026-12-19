@@ -261,7 +261,7 @@ function clamp(value: number, min: number, max: number) {
 function FelixMark() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path fill="currentColor" d="M2 2h12v2H4v3h7v2H4v5H2z M12 11h2v3h-2z" />
+      <path fill="currentColor" d="M2 2h2v10h8v2H2z M12 11h2v3h-2z" />
     </svg>
   );
 }
@@ -504,7 +504,7 @@ export default function Desktop({
                     setAboutOpen(true);
                   }}
                 >
-                  {t('About Felix OS', '关于 Felix OS')}
+                  {t('About Luozhe OS', '关于 Luozhe OS')}
                 </MenuItem>
                 <MenuItem value="settings" onSelect={() => open('settings')}>
                   {t('System Settings…', '系统设置…')}
@@ -519,7 +519,7 @@ export default function Desktop({
                 )}
               </MenuContent>
             </Menu>
-            <strong>{active ? apps[active.id][locale] : 'Felix Studio'}</strong>
+            <strong>{active ? apps[active.id][locale] : 'Luozhe Studio'}</strong>
             <span className="menu-clock">
               <Wifi aria-hidden="true" />
               <span>{clockText}</span>
@@ -690,7 +690,7 @@ export default function Desktop({
               <div className="os-about-mark" aria-hidden="true">
                 <FelixMark />
               </div>
-              <DialogTitle id="os-about-name">Felix OS</DialogTitle>
+              <DialogTitle id="os-about-name">Luozhe OS</DialogTitle>
               <DialogDescription id="os-about-version">26.11</DialogDescription>
             </DialogContent>
           </Dialog>

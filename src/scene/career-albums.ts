@@ -69,7 +69,7 @@ export function albumCover(edition: Edition) {
     ctx.font = '500 25px "IBM Plex Sans", sans-serif';
     ctx.fillText(edition.years[0].toUpperCase(), 51, 734);
     ctx.font = '500 20px "IBM Plex Sans", sans-serif';
-    ctx.fillText('FELIX YANG', 51, 781);
+    ctx.fillText('LUO ZHE', 51, 781);
   });
 }
 

@@ -49,12 +49,12 @@ export function writtenLeaf() {
     ctx.moveTo(81, 4);
     ctx.lineTo(82, 1082);
     ctx.stroke();
-    ctx.font = '500 105px Caveat, cursive';
+    ctx.font = '500 70px Caveat, cursive';
     ctx.fillStyle = '#282c2b';
-    ctx.fillText('FELIX', 118, 251);
-    ctx.font = '500 49px Caveat, cursive';
+    ctx.fillText('LUOZHE', 118, 251);
+    ctx.font = '500 40px Caveat, cursive';
     ctx.fillStyle = '#863f32';
-    ctx.fillText('working notes', 396, 253);
+    ctx.fillText('working notes', 410, 253);
     ctx.font = '40px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
     ctx.fillText('🎨', 117, 390);
     ctx.fillText('⛵', 117, 507);

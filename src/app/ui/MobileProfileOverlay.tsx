@@ -265,7 +265,7 @@ export default function MobileProfileOverlay({ locale, animate, onClose }: Props
       data-mobile-profile-overlay=""
       role="dialog"
       aria-modal="true"
-      aria-label={local(locale, 'Felix Yang profile', 'Felix Yang 个人主页')}
+      aria-label={local(locale, 'Luo Zhe profile', 'Luo Zhe 个人主页')}
       tabIndex={-1}
     >
       <Profile mobile locale={locale} animate={animate} />

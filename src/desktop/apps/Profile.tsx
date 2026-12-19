@@ -35,7 +35,7 @@ export default function Profile({
   return (
     <section
       className={'spectral spectral-profile' + (mobile ? ' spectral-profile-mobile' : '')}
-      aria-label="Felix Yang"
+      aria-label="Luo Zhe"
     >
       <div className="spectral-background">
         <Shader
@@ -45,7 +45,7 @@ export default function Profile({
         />
       </div>
       <header className="spectral-heading">
-        <span className="spectral-wordmark">FELIX.PY</span>
+        <span className="spectral-wordmark">LUOZHE</span>
         <nav aria-label={t('Profile navigation', '主页导航')}>
           <a className="spectral-nav-about" href="/about">
             {t('About', '关于')}

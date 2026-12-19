@@ -101,7 +101,7 @@ export function* buildStudioSteps(
   } = {},
 ) {
   const root = new T.Group();
-  root.name = 'Felix Studio';
+  root.name = 'Luozhe Studio';
   const interior = group(root, 'Interior');
   const mountedDetails: T.Object3D[] = [];
   function detailMounted(model: T.Group) {
@@ -948,8 +948,8 @@ export function* buildStudioSteps(
       type: 'inspect',
       object: notes,
       size: 0.14,
-      label: 'Felix 的手记',
-      english: 'Felix’s notebook',
+      label: 'Luo Zhe 的手记',
+      english: 'Luo Zhe’s notebook',
       link: { url: publicProfiles.x, region: notebookSignature },
     },
   ];

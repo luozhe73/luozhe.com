@@ -1,4 +1,4 @@
-export const profile = { name: 'Felix Yang', role: '软件工程师' } as const;
+export const profile = { name: 'Luo Zhe', role: '软件工程师' } as const;
 export const publicProfiles = {
   githubProfile: 'https://github.com/felixpy',
   x: 'https://x.com/gofelixpy',

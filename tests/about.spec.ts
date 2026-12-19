@@ -7,8 +7,8 @@ test('the static English About page exposes biography, real links, and canonical
   request,
 }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'About Felix Yang' }).click();
-  await expect(page.getByRole('heading', { name: 'Felix Yang', level: 1 })).toBeVisible();
+  await page.getByRole('link', { name: 'About Luo Zhe' }).click();
+  await expect(page.getByRole('heading', { name: 'Luo Zhe', level: 1 })).toBeVisible();
   await expect(page.getByText('Full-stack engineer building with AI')).toBeVisible();
   await expect(page.getByText('Streaming video', { exact: true })).toBeVisible();
   await expect(page.getByText('Computer Science', { exact: true })).toBeVisible();

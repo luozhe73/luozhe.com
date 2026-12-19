@@ -99,7 +99,7 @@ export default function LoadingScreen({
       data-loader-animation={legacy ? 'legacy' : 'composited'}
     >
       <h1 id="loading-title" ref={title}>
-        FELIX.PY
+        LUOZHE
       </h1>
       {phosphorReady && (
         <Shader

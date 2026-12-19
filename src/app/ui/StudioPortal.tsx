@@ -92,7 +92,7 @@ export default function StudioPortal({
   const triggerInner = (
     <>
       <span className="studio-portal-beacon" aria-hidden="true" />
-      <span className="studio-portal-brand">FELIX.PY</span>
+      <span className="studio-portal-brand">LUOZHE</span>
       <Compass className="studio-portal-icon" aria-hidden="true" size={14} strokeWidth={2} />
     </>
   );
@@ -106,7 +106,7 @@ export default function StudioPortal({
           data-open={sheetOpen ? '' : undefined}
           aria-haspopup="dialog"
           aria-expanded={sheetOpen}
-          aria-label={t('Open Felix Yang links panel', '打开个人空间面板')}
+          aria-label={t('Open Luo Zhe links panel', '打开个人空间面板')}
           onClick={() => setSheetOpen(true)}
         >
           {triggerInner}
@@ -128,7 +128,7 @@ export default function StudioPortal({
             <div className="studio-portal-handle" aria-hidden="true" />
             <div className="studio-portal-head">
               <div className="studio-portal-identity">
-                <DialogTitle className="studio-portal-title">Felix Yang</DialogTitle>
+                <DialogTitle className="studio-portal-title">Luo Zhe</DialogTitle>
                 <DialogDescription className="studio-portal-subtitle">
                   {t('Full-stack engineer building with AI', '用 AI 做产品的全栈工程师')}
                 </DialogDescription>
@@ -152,7 +152,7 @@ export default function StudioPortal({
       <PopoverTrigger
         className="studio-portal-trigger"
         data-studio-portal-trigger=""
-        aria-label={t('Open Felix Yang links panel', '打开个人空间面板')}
+        aria-label={t('Open Luo Zhe links panel', '打开个人空间面板')}
       >
         {triggerInner}
       </PopoverTrigger>
@@ -168,7 +168,7 @@ export default function StudioPortal({
         <div className="studio-portal-hairline" aria-hidden="true" />
         <div className="studio-portal-head">
           <div className="studio-portal-identity">
-            <PopoverTitle className="studio-portal-title">Felix Yang</PopoverTitle>
+            <PopoverTitle className="studio-portal-title">Luo Zhe</PopoverTitle>
             <PopoverDescription className="studio-portal-subtitle">
               {t('Full-stack engineer building with AI', '用 AI 做产品的全栈工程师')}
             </PopoverDescription>

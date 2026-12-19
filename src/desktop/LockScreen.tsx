@@ -123,7 +123,7 @@ export default function LockScreen({
         )}
       </div>
       <div className="lock-access">
-        <span className="lock-owner">Felix Studio</span>
+        <span className="lock-owner">Luozhe Studio</span>
         <Magnet
           padding={20}
           magnetStrength={8}

@@ -47,7 +47,7 @@ export function oledClock() {
       89,
     );
     ctx.font = '500 12px "IBM Plex Sans", sans-serif';
-    ctx.fillText('Felix Studio', 120, 122);
+    ctx.fillText('Luozhe Studio', 120, 122);
     const rgba = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     for (let pixel = 0; pixel < coverage.length; pixel++) coverage[pixel] = rgba[pixel * 4 + 3];
     texture.needsUpdate = true;

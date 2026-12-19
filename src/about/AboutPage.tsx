@@ -31,7 +31,7 @@ export default function AboutPage() {
 
         <header className="about-header">
           <a className="about-wordmark" href="/">
-            FELIX.PY
+            LUOZHE
           </a>
           <nav className="about-nav" aria-label="Primary">
             <a href="/">Home</a>
@@ -167,7 +167,7 @@ export default function AboutPage() {
         <footer className="about-footer">
           <div className="about-footer-brand">
             <a className="about-footer-wordmark" href="/">
-              FELIX.PY
+              LUOZHE
             </a>
             <p className="about-footer-motto">{copy.motto}</p>
           </div>
