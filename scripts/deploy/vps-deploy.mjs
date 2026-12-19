@@ -54,8 +54,7 @@ function uploadDist() {
 }
 
 function buildOnServer() {
-  const git = (...args) =>
-    execFileSync('git', args, { encoding: 'utf8', shell: process.platform === 'win32' }).trim();
+  const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
   if (git('status', '--porcelain')) {
     console.error('Commit and push local changes before deploying from GitHub.');
     process.exit(1);
