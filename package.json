@@ -52,6 +52,7 @@
     "test": "playwright test",
     "test:ci": "playwright test --grep-invert @webgl",
     "deploy:vps": "node scripts/deploy/vps-deploy.mjs",
+    "deploy:vps:remote": "node scripts/deploy/vps-deploy.mjs --remote",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "format:staged": "lint-staged --max-arg-length 4000",

@@ -1,8 +1,8 @@
 # 部署到 VPS
 
-本文介绍如何用 Nginx 在 VPS 上托管本站的静态文件，并通过服务器 IP 地址访问，不需要域名。站点全部是静态文件，服务器上不需要安装 Node.js，也不需要运行任何应用进程。
+本文介绍如何用 Nginx 在 VPS 上托管本站的静态文件，并通过服务器 IP 地址访问，不需要域名。站点全部是静态文件，服务器上不需要运行任何应用进程；只有在服务器上构建时才需要 Node.js（见第 7 节）。
 
-这与正式发布的流程相互独立：正式站由 [publish.yml](../.github/workflows/publish.yml) 在推送 `dev` 分支后自动发布到 Vercel。下面的 Nginx 配置照搬了 [vercel.json](../vercel.json) 中的缓存规则、干净 URL 和 `/vitrine` 代理。
+下面的 Nginx 配置照搬了 [vercel.json](../vercel.json) 中的缓存规则、干净 URL 和 `/vitrine` 代理。
 
 ## 通过 IP 访问的限制
 
@@ -177,13 +177,7 @@ curl -sI "http://<server-ip>$asset" | grep -i -E "^HTTP|cache-control|content-ty
 
 ## 7. 发布更新
 
-在仓库根目录下执行部署脚本，它会构建站点、把 `dist/` 上传到一个新的版本目录，并把服务器切换到该版本：
-
-```sh
-npm run deploy:vps
-```
-
-脚本从 `.env.vps.local` 读取服务器信息，该文件已被 git 忽略：
+有两种方式，任选其一。它们都会在服务器上创建一个新的版本目录，并把 `current` 链接指向它。两种方式都从 `.env.vps.local` 读取服务器信息，该文件已被 git 忽略：
 
 ```sh
 DEPLOY_HOST=<server-ip>
@@ -191,7 +185,33 @@ DEPLOY_USER=root
 DEPLOY_SSH_KEY=~/.ssh/id_ed25519_vps
 ```
 
-`DEPLOY_USER` 和 `DEPLOY_SSH_KEY` 是可选项。如果使用的是 SSH 默认会读取的密钥，可以不设置 `DEPLOY_SSH_KEY`。如果希望手动部署，请重复第 1 步和第 5 步。
+`DEPLOY_USER` 和 `DEPLOY_SSH_KEY` 是可选项。如果使用的是 SSH 默认会读取的密钥，可以不设置 `DEPLOY_SSH_KEY`。
+
+### 方式一：在服务器上构建
+
+服务器从 GitHub 拉取代码并构建，本机只需要发送几条 SSH 命令。本机到服务器的网络较慢时，这种方式要快得多。
+
+使用这种方式需要满足以下条件：
+
+- **服务器已安装 Node.js 24**，与 `.nvmrc` 的要求一致。
+- **服务器可以读取 GitHub 仓库**。私有仓库需要在仓库的 **Settings → Deploy keys** 中添加服务器上的只读部署密钥。
+- **本机的改动已提交并推送**。脚本部署的是本机当前的提交，有未提交的改动时它会拒绝执行。
+
+```sh
+npm run deploy:vps:remote
+```
+
+代码保存在服务器的 `/var/www/luozhe-studio/source` 目录中。只有 `package-lock.json` 发生变化时才会重新安装依赖。
+
+### 方式二：在本机构建后上传
+
+在本机构建站点，把 `dist/` 压缩后上传到一个新的版本目录，并把服务器切换到该版本。这种方式不要求服务器能访问 GitHub。
+
+```sh
+npm run deploy:vps
+```
+
+如果希望手动部署，请重复第 1 步和第 5 步。
 
 浏览器不会缓存 `index.html`，因此访客在下一次访问时就能拿到新版本。
 
