@@ -69,19 +69,19 @@ systemctl enable --now nginx
 创建版本目录：
 
 ```sh
-mkdir -p /var/www/felix-studio/releases
+mkdir -p /var/www/luozhe-studio/releases
 ```
 
 ## 4. 配置 Nginx
 
-将下面的内容保存为 `/etc/nginx/conf.d/felix-studio.conf`，上述各个发行版的 Nginx 都会在 `http` 块中加载这个目录下的配置。在 Debian 和 Ubuntu 上，还需要删除自带的默认站点，因为它已经占用了 80 端口的默认服务器：
+将下面的内容保存为 `/etc/nginx/conf.d/luozhe-studio.conf`，上述各个发行版的 Nginx 都会在 `http` 块中加载这个目录下的配置。在 Debian 和 Ubuntu 上，还需要删除自带的默认站点，因为它已经占用了 80 端口的默认服务器：
 
 ```sh
 rm /etc/nginx/sites-enabled/default
 ```
 
 ```nginx
-map $uri $felix_cache_control {
+map $uri $luozhe_cache_control {
     default                                             "public, no-cache";
     ~^/assets/                                          "public, max-age=31536000, immutable";
     "~^/(media|fonts)/.+\.[a-f0-9]{10}\.[a-z0-9.]+$"   "public, max-age=31536000, immutable";
@@ -91,10 +91,10 @@ server {
     listen 80 default_server;
     server_name _;
 
-    root /var/www/felix-studio/current;
+    root /var/www/luozhe-studio/current;
     index index.html;
 
-    add_header Cache-Control $felix_cache_control;
+    add_header Cache-Control $luozhe_cache_control;
 
     gzip on;
     gzip_vary on;
@@ -141,11 +141,11 @@ rm studio-site.tgz
 在服务器上，把压缩包解压到新版本目录，并把 `current` 链接指向它。Nginx 在每次请求时都会重新解析这个链接，因此不需要重新加载，访客也不会看到只上传了一半的版本。
 
 ```sh
-release=/var/www/felix-studio/releases/$(date -u +%Y%m%dT%H%M%SZ)
+release=/var/www/luozhe-studio/releases/$(date -u +%Y%m%dT%H%M%SZ)
 mkdir "$release"
 tar -xzf /tmp/studio-site.tgz -C "$release"
 chmod -R a+rX "$release"
-ln -sfn "$release" /var/www/felix-studio/current
+ln -sfn "$release" /var/www/luozhe-studio/current
 rm /tmp/studio-site.tgz
 ```
 

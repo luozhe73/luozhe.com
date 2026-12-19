@@ -3,8 +3,8 @@ import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-const serverRoot = '/var/www/felix-studio';
-const remoteArchive = '/tmp/felix-studio-site.tgz';
+const serverRoot = '/var/www/luozhe-studio';
+const remoteArchive = '/tmp/luozhe-studio-site.tgz';
 const envFile = '.env.vps.local';
 if (existsSync(envFile)) process.loadEnvFile(envFile);
 
@@ -39,7 +39,7 @@ function run(command, args, options = {}) {
 if (process.platform === 'win32') run('npm run build', [], { shell: true });
 else run('npm', ['run', 'build']);
 
-const workDirectory = mkdtempSync(join(tmpdir(), 'felix-studio-deploy-'));
+const workDirectory = mkdtempSync(join(tmpdir(), 'luozhe-studio-deploy-'));
 try {
   run('tar', ['-C', resolve('dist'), '-czf', 'site.tgz', '.'], { cwd: workDirectory });
   run('scp', [...identity, ...sshOptions, 'site.tgz', `${target}:${remoteArchive}`], {
