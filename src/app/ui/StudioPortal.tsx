@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Compass, X } from 'lucide-react';
-import { siFacebook, siGithub, siInstagram, siX, type SimpleIcon } from 'simple-icons';
+import { siGithub, siX, type SimpleIcon } from 'simple-icons';
 import { publicProfiles } from '../../content/profile';
 import { local, type Locale } from '../locale';
 import {
@@ -22,8 +22,6 @@ import {
 const profileLinks: readonly { label: string; href: string; icon: SimpleIcon }[] = [
   { label: 'X', href: publicProfiles.x, icon: siX },
   { label: 'GitHub', href: publicProfiles.githubProfile, icon: siGithub },
-  { label: 'Instagram', href: publicProfiles.instagram, icon: siInstagram },
-  { label: 'Facebook', href: publicProfiles.facebook, icon: siFacebook },
 ];
 
 function BrandIcon({ icon }: { icon: SimpleIcon }) {
@@ -47,13 +45,6 @@ function PortalLinks({ locale }: { locale: Locale }) {
         <span className="studio-portal-row-title">{t('About', '关于')}</span>
         <span className="studio-portal-row-meta">
           <span className="studio-portal-path">/about</span>
-          <ArrowUpRight className="studio-portal-arrow" aria-hidden="true" size={16} />
-        </span>
-      </a>
-      <a className="studio-portal-row" href="/vitrine" target="_blank" rel="noopener noreferrer">
-        <span className="studio-portal-row-title">Vitrine</span>
-        <span className="studio-portal-row-meta">
-          <span className="studio-portal-path">/vitrine</span>
           <ArrowUpRight className="studio-portal-arrow" aria-hidden="true" size={16} />
         </span>
       </a>

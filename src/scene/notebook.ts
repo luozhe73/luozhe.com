@@ -65,7 +65,7 @@ export function writtenLeaf() {
     ctx.fillText('and games with AI', 177, 564);
     ctx.fillStyle = '#863f32';
     ctx.font = '500 45px Caveat, cursive';
-    ctx.fillText('X  /  @gofelixpy', 123, 748);
+    ctx.fillText('X  /  @luozhe73', 123, 748);
     ctx.strokeStyle = '#863f32';
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -92,7 +92,7 @@ function kraftGrain() {
 }
 
 export function projectNotebook(parent: T.Group, p: Palette) {
-  const notebook = group(parent, 'FELIX · working notebook', [0.488, 0.75482, 0.315]);
+  const notebook = group(parent, 'LUOZHE · working notebook', [0.488, 0.75482, 0.315]);
   notebook.rotation.set(-Math.PI / 2, 0, -0.18);
   const surfaces = {
     'kraft-front': surface('#a1835e', 0.86),

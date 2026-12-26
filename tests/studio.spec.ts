@@ -1864,7 +1864,7 @@ test('mobile without WebGL2 falls back to the public profile and computes experi
   await expect(page.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
   await expect(page.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
     'href',
-    'https://github.com/felixpy',
+    'https://github.com/luozhe73',
   );
   await expect(page.locator('.desktop, .studio-canvas, .fps-meter')).toHaveCount(0);
   await page.clock.setFixedTime(new Date('2027-07-02T12:00:00Z'));

@@ -8,7 +8,6 @@ import '@fontsource/space-grotesk/latin-400.css';
 import '@fontsource/space-grotesk/latin-500.css';
 import '@fontsource/space-grotesk/latin-600.css';
 import '@fontsource/caveat/latin-500.css';
-import './app/analytics';
 import App from './app/App';
 import { RoomLookFilters } from './scene/RoomLookFilters';
 import { printGreeting, travelPrints } from './content/travel';

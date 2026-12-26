@@ -14,16 +14,14 @@ test('the static English About page exposes biography, real links, and canonical
   await expect(page.getByText('Computer Science', { exact: true })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    'https://felixpy.com/about',
+    'https://luozhe73.cv/about',
   );
   const profile = JSON.parse(await page.locator('script[type="application/ld+json"]').innerHTML());
-  expect(profile.isPartOf).toEqual({ '@id': 'https://felixpy.com/#website' });
-  expect(profile.mainEntity.alternateName).toEqual(['felixpy', 'gofelixpy']);
+  expect(profile.isPartOf).toEqual({ '@id': 'https://luozhe73.cv/#website' });
+  expect(profile.mainEntity.alternateName).toEqual(['luozhe73', 'rneg2XsMsl23074']);
   expect(profile.mainEntity.sameAs).toEqual([
-    'https://github.com/felixpy',
-    'https://x.com/gofelixpy',
-    'https://www.instagram.com/gofelixpy/',
-    'https://www.facebook.com/felixpy.1993',
+    'https://github.com/luozhe73',
+    'https://x.com/rneg2XsMsl23074',
   ]);
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -31,30 +29,17 @@ test('the static English About page exposes biography, real links, and canonical
 
   const flagshipLinks = page.locator('.about-flagship');
   await expect(flagshipLinks).toHaveCount(2);
-  await expect(flagshipLinks.nth(0)).toHaveAttribute('href', 'https://x.com/gofelixpy');
-  await expect(flagshipLinks.nth(1)).toHaveAttribute('href', 'https://github.com/felixpy');
-
-  const primaryNavVitrine = page.locator('.about-nav a[href="/vitrine"]');
-  await expect(primaryNavVitrine).toHaveAttribute('target', '_blank');
+  await expect(flagshipLinks.nth(0)).toHaveAttribute('href', 'https://x.com/rneg2XsMsl23074');
+  await expect(flagshipLinks.nth(1)).toHaveAttribute('href', 'https://github.com/luozhe73');
 
   const additionalLinks = page.locator('.about-link-row');
-  await expect(additionalLinks).toHaveCount(4);
+  await expect(additionalLinks).toHaveCount(1);
   await expect(additionalLinks.nth(0)).toHaveAttribute(
     'href',
-    'https://www.instagram.com/gofelixpy/',
-  );
-  await expect(additionalLinks.nth(1)).toHaveAttribute(
-    'href',
-    'https://www.facebook.com/felixpy.1993',
-  );
-  await expect(additionalLinks.nth(2)).toHaveAttribute('href', '/vitrine');
-  await expect(additionalLinks.nth(2)).toHaveAttribute('target', '_blank');
-  await expect(additionalLinks.nth(3)).toHaveAttribute(
-    'href',
-    'https://github.com/felixpy/felixpy.com',
+    'https://github.com/luozhe73/luozhe.com',
   );
 
-  await expect(page.locator('.about-footer-links a')).toHaveCount(4);
+  await expect(page.locator('.about-footer-links a')).toHaveCount(2);
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Explore studio' })).toHaveAttribute('href', '/');
 
@@ -65,15 +50,13 @@ test('the static English About page exposes biography, real links, and canonical
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.ok()).toBe(true);
   const urls = await sitemap.text();
-  expect(urls).toContain('https://felixpy.com/about');
-  expect(urls).toContain('https://felixpy.com/vitrine');
+  expect(urls).toContain('https://luozhe73.cv/about');
   expect(urls).not.toContain('/zh/about');
   const robots = await request.get('/robots.txt');
-  expect(await robots.text()).toContain('Sitemap: https://felixpy.com/sitemap.xml');
+  expect(await robots.text()).toContain('Sitemap: https://luozhe73.cv/sitemap.xml');
   const llms = await request.get('/llms.txt');
   const llmsText = await llms.text();
-  expect(llmsText).toContain('https://felixpy.com/about');
-  expect(llmsText).toContain('https://felixpy.com/vitrine');
-  expect(llmsText).toContain('https://www.instagram.com/gofelixpy/');
-  expect(llmsText).toContain('https://www.facebook.com/felixpy.1993');
+  expect(llmsText).toContain('https://luozhe73.cv/about');
+  expect(llmsText).toContain('https://x.com/rneg2XsMsl23074');
+  expect(llmsText).toContain('https://github.com/luozhe73');
 });

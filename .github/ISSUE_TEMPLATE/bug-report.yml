@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible problem in Felix Studio.
+description: Report a reproducible problem in Luozhe Studio.
 body:
   - type: markdown
     attributes:

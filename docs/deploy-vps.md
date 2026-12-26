@@ -1,14 +1,14 @@
 # 部署到 VPS
 
-本文介绍如何用 Nginx 在 VPS 上托管本站的静态文件，并通过服务器 IP 地址访问，不需要域名。站点全部是静态文件，服务器上不需要运行任何应用进程；只有在服务器上构建时才需要 Node.js（见第 7 节）。
+本文介绍如何用 Nginx 在 VPS 上托管本站的静态文件。站点全部是静态文件，服务器上不需要运行任何应用进程；只有在服务器上构建时才需要 Node.js（见第 7 节）。
 
-下面的 Nginx 配置照搬了 [vercel.json](../vercel.json) 中的缓存规则、干净 URL 和 `/vitrine` 代理。
+下面的 Nginx 配置照搬了 [vercel.json](../vercel.json) 中的缓存规则和干净 URL。
 
-## 通过 IP 访问的限制
+## 域名与访问方式
 
-- **只能使用 HTTP。** 公共 TLS 证书需要域名才能签发，因此站点只能通过 `http://<server-ip>` 访问，浏览器会将连接标记为不安全。
-- **这份部署是一个镜像。** 规范链接、Open Graph 标签、`sitemap.xml` 和 `robots.txt` 仍然指向 `https://felixpy.com`，搜索引擎会继续把该地址视为原站点。请保持这些内容不变。
-- **没有 `www` 跳转。** `vercel.json` 中的这条规则只有在域名指向服务器之后才适用。
+- 站点以 `https://luozhe73.cv` 为规范地址，规范链接、Open Graph 标签、`sitemap.xml` 和 `robots.txt` 都指向该域名。
+- 域名解析到服务器后，用 Certbot 申请证书并启用 HTTPS（见文末）。在此之前以及直接用服务器 IP 访问时只能使用 HTTP，浏览器会将连接标记为不安全。
+- `vercel.json` 中的 `www` 跳转只有在 Vercel 上才生效；Nginx 部署如需 `www` 跳转，要自行添加 rewrite 规则。
 
 ## 1. 构建站点
 
@@ -89,7 +89,7 @@ map $uri $luozhe_cache_control {
 
 server {
     listen 80 default_server;
-    server_name _;
+    server_name luozhe73.cv;
 
     root /var/www/luozhe-studio/current;
     index index.html;
@@ -105,11 +105,6 @@ server {
 
     location / {
         try_files $uri $uri.html $uri/ =404;
-    }
-
-    location /vitrine {
-        proxy_pass https://vitrine.felixpy.com/vitrine/;
-        proxy_ssl_server_name on;
     }
 }
 ```
@@ -173,7 +168,6 @@ curl -sI "http://<server-ip>$asset" | grep -i -E "^HTTP|cache-control|content-ty
 - 3D 房间可以加载，加载界面能够正常结束。
 - `http://<server-ip>/about` 可以显示关于页。
 - 窗边遥控器可以切换城市、天气和时段，包括来自 Open-Meteo 的实时天气。
-- `/vitrine` 可以打开 Vitrine 页面。
 
 ## 7. 发布更新
 
@@ -215,6 +209,17 @@ npm run deploy:vps
 
 浏览器不会缓存 `index.html`，因此访客在下一次访问时就能拿到新版本。
 
-## 之后：绑定域名
+## 之后：启用 HTTPS
 
-域名指向服务器之后，需要把它添加为 `server_name`，把 HTTP 跳转到 HTTPS，并用 Certbot 申请免费证书。在此之前请保留 `default_server`，这样直接通过 IP 地址发起的请求也能得到响应。
+域名 `luozhe73.cv` 解析到服务器之后，用 Certbot 申请免费证书，它会自动改写 Nginx 配置并加上 HTTP 到 HTTPS 的跳转：
+
+Debian / Ubuntu：
+
+```sh
+apt install -y certbot python3-certbot-nginx
+certbot --nginx -d luozhe73.cv
+```
+
+RHEL 系发行版把 `apt install -y` 换成 `dnf install -y` 即可。如果 `www.luozhe73.cv` 也解析到了服务器，再追加 `-d www.luozhe73.cv`。证书会自动续期。
+
+请保留 `default_server`，这样直接通过 IP 地址发起的请求也能得到响应。

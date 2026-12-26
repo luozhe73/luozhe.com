@@ -1,6 +1,6 @@
 # Code of Conduct
 
-This policy applies to participation in Felix Studio’s GitHub issues, pull requests, reviews, and other project discussions.
+This policy applies to participation in Luozhe Studio’s GitHub issues, pull requests, reviews, and other project discussions.
 
 ## Working together
 

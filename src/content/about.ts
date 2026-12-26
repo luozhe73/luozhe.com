@@ -1,6 +1,6 @@
 import { biography, publicProfiles } from './profile.ts';
 
-export const siteOrigin = 'https://felixpy.com';
+export const siteOrigin = 'https://luozhe73.cv';
 export const shareImage = '/media/graphics/felix-studio-preview.jpg';
 
 export type AboutTimelineEra = {
@@ -74,7 +74,7 @@ export const aboutPage = {
       title: 'X',
       description: 'Building in public — sharing apps, videos, and games made with AI.',
       mobileDescription: 'Building in public — apps, videos, and games with AI.',
-      domain: 'x.com/gofelixpy',
+      domain: 'x.com/rneg2XsMsl23074',
       href: publicProfiles.x,
       accent: 'ice',
     },
@@ -83,7 +83,7 @@ export const aboutPage = {
       title: 'GitHub',
       description: 'Public repositories, AI projects, and WebGL experiments.',
       mobileDescription: 'Public repositories, AI projects, and experiments.',
-      domain: 'github.com/felixpy',
+      domain: 'github.com/luozhe73',
       href: publicProfiles.githubProfile,
       accent: 'amber',
     },
@@ -91,30 +91,9 @@ export const aboutPage = {
   additionalLinks: [
     {
       num: '03',
-      title: 'Instagram',
-      note: 'Photography & visual notes',
-      domain: 'instagram.com/gofelixpy',
-      href: publicProfiles.instagram,
-    },
-    {
-      num: '04',
-      title: 'Facebook',
-      note: 'Personal updates & posts',
-      domain: 'facebook.com/felixpy.1993',
-      href: publicProfiles.facebook,
-    },
-    {
-      num: '05',
-      title: 'Vitrine',
-      note: 'Interactive WebGPU 3D works & TSL shaders',
-      domain: 'felixpy.com/vitrine',
-      href: '/vitrine',
-    },
-    {
-      num: '06',
       title: 'Luozhe Studio',
       note: 'Open-source 3D studio in React & Three.js',
-      domain: 'github.com/felixpy/felixpy.com',
+      domain: 'github.com/luozhe73/luozhe.com',
       href: publicProfiles.github,
     },
   ] satisfies readonly AboutIndexLink[],
@@ -127,8 +106,6 @@ export const aboutPage = {
   footerLinks: [
     { label: 'GitHub', href: publicProfiles.githubProfile },
     { label: 'X', href: publicProfiles.x },
-    { label: 'Instagram', href: publicProfiles.instagram },
-    { label: 'Facebook', href: publicProfiles.facebook },
   ],
   imageAlt: 'The interactive 3D workspace in Luozhe Studio',
 } as const;

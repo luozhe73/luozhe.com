@@ -28,19 +28,9 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.felixpy.com" }],
-      "destination": "https://felixpy.com/:path*",
+      "has": [{ "type": "host", "value": "www.luozhe73.cv" }],
+      "destination": "https://luozhe73.cv/:path*",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/vitrine",
-      "destination": "https://vitrine.felixpy.com/vitrine/"
-    },
-    {
-      "source": "/vitrine/:path*",
-      "destination": "https://vitrine.felixpy.com/vitrine/:path*"
     }
   ]
 }

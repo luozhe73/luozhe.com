@@ -1,16 +1,16 @@
-# Felix Studio
+# Luozhe Studio
 
 **English** · [简体中文](README.zh-CN.md)
 
-[![felixpy.com](https://img.shields.io/badge/felixpy.com-244b62)](https://felixpy.com/)
-[![CI](https://github.com/felixpy/felixpy.com/actions/workflows/ci.yml/badge.svg?event=push)](https://github.com/felixpy/felixpy.com/actions/workflows/ci.yml)
+[![luozhe73.cv](https://img.shields.io/badge/luozhe73.cv-244b62)](https://luozhe73.cv/)
+[![CI](https://github.com/luozhe73/luozhe.com/actions/workflows/ci.yml/badge.svg?event=push)](https://github.com/luozhe73/luozhe.com/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/MIT-3b5b4c)](LICENSE)
 [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-3b5b4c?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Three.js](https://img.shields.io/badge/Three.js-333f55?logo=threedotjs&logoColor=white)](https://threejs.org/)
 
-Felix Yang’s personal site, built around an interactive 3D studio. The room runs in the browser with React, Three.js, and React Three Fiber across desktop and mobile devices, falling back to the personal profile if WebGL 2 is unavailable.
+Luo Zhe’s personal site, built around an interactive 3D studio. The room runs in the browser with React, Three.js, and React Three Fiber across desktop and mobile devices, falling back to the personal profile if WebGL 2 is unavailable.
 
-![The 48-inch LG display, Mac Studio and glass-sided ROG workstation in Felix’s ash-furnished Shanghai studio](docs/images/felix-studio-overview.png)
+![The 48-inch LG display, Mac Studio and glass-sided ROG workstation in the ash-furnished Shanghai studio](docs/images/felix-studio-overview.png)
 
 ## Explore the studio
 
@@ -66,7 +66,7 @@ This repository builds the website from reviewed exports. The art workspace hold
 
 ## Contribute
 
-Read the [contributing guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md) before opening a pull request. Use [GitHub Issues](https://github.com/felixpy/felixpy.com/issues/new/choose) to report a bug or propose a change. [AGENTS.md](AGENTS.md) documents repository conventions.
+Read the [contributing guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md) before opening a pull request. Use [GitHub Issues](https://github.com/luozhe73/luozhe.com/issues/new/choose) to report a bug or propose a change. [AGENTS.md](AGENTS.md) documents repository conventions.
 
 ## License and media
 

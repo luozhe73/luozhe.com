@@ -1,22 +1,19 @@
-# Felix Studio
+# Luozhe Studio
 
-> Felix Yang is a full-stack engineer building with AI — a senior software engineer with over a decade of experience in the tech industry, exploring how AI fits into building apps, making videos, and designing games.
+> Luo Zhe is a full-stack engineer building with AI — a senior software engineer with over a decade of experience in the tech industry, exploring how AI fits into building apps, making videos, and designing games.
 
-Felix Yang uses the handle felixpy on GitHub and gofelixpy on X and Instagram. His personal site is Felix Studio, an interactive 3D studio built with React and Three.js. Visitors can look around the room, change the skyline and weather, or open the in-room computer to browse his profile, play music, and try Orbital Patrol.
+Luo Zhe uses the handle luozhe73 on GitHub and rneg2XsMsl23074 on X. The personal site is Luozhe Studio, an interactive 3D studio built with React and Three.js. Visitors can look around the room, change the skyline and weather, or open the in-room computer to browse the profile, play music, and try Orbital Patrol.
 
 ## About
 
-- [About Felix Yang](https://felixpy.com/about): Biography, proportional engineering timeline, and verified public profiles.
+- [About Luo Zhe](https://luozhe73.cv/about): Biography, proportional engineering timeline, and verified public profiles.
 
 ## Studio
 
-- [Felix Studio](https://felixpy.com/): The interactive 3D workspace.
-- [Vitrine](https://felixpy.com/vitrine): Interactive WebGPU 3D works, procedural TSL shaders, and open-source 3D agent skills.
-- [Felix Studio source](https://github.com/felixpy/felixpy.com): Source code and project documentation.
+- [Luozhe Studio](https://luozhe73.cv/): The interactive 3D workspace.
+- [Luozhe Studio source](https://github.com/luozhe73/luozhe.com): Source code and project documentation.
 
 ## Public profiles
 
-- [X](https://x.com/gofelixpy): Building in public — apps, videos, and games with AI.
-- [GitHub](https://github.com/felixpy): Felix Yang’s personal GitHub profile and open-source repositories.
-- [Instagram](https://www.instagram.com/gofelixpy/): Photography and visual notes.
-- [Facebook](https://www.facebook.com/felixpy.1993): Personal updates and posts.
+- [X](https://x.com/rneg2XsMsl23074): Building in public — apps, videos, and games with AI.
+- [GitHub](https://github.com/luozhe73): Luo Zhe’s personal GitHub profile and open-source repositories.
