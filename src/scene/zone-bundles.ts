@@ -30,6 +30,7 @@ export const zoneBundleModels: Record<ZoneBundleId, readonly string[]> = {
     '/media/models/nikon-dk33.glb',
     '/media/models/nikon-z8-hardware.glb',
     '/media/models/nikkor-z24-70-sii.glb',
+    '/media/models/luozhe-nameplate.glb',
   ],
   north: [
     '/media/models/stationery/career-album.glb',

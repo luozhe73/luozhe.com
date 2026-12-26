@@ -308,6 +308,8 @@ export function* buildStudioSteps(
   const pencil = group(interior, 'Mitsubishi 9850 HB', [0.344, desk.top, 0.313]);
   pencil.rotation.y = Math.PI / 2 - 0.18;
   loadDisplayModel(pencil, '/media/models/mitsubishi-9850.glb', manager);
+  const nameplate = group(interior, 'Luo Zhe nameplate', [0.95, desk.top, 0.38]);
+  loadDisplayModel(nameplate, '/media/models/luozhe-nameplate.glb', manager);
   yield;
   const deskCamera = nikonZ8(interior, p, bridgePrint, manager);
   yield;
@@ -800,6 +802,20 @@ export function* buildStudioSteps(
       size: 0.18,
       viewDistance: 0.2,
       pose: [1.25, 0, -0.06],
+    },
+    {
+      id: 'luozhe-nameplate',
+      type: 'inspect',
+      object: nameplate,
+      label: '检视桌牌',
+      english: 'Inspect the desk nameplate',
+      size: 0.16,
+      viewDistance: 0.22,
+      pose: [1.05, 0, 0],
+      caption: {
+        en: 'Walnut and brass desk nameplate · LUO ZHE',
+        zh: '胡桃木黄铜桌牌 · LUO ZHE',
+      },
     },
     {
       id: 'drive',
